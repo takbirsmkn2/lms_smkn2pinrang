@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="id"><head><base target="_top"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LMS SMKN 2 Pinrang</title>
+<link rel."icon" href."https://www.smkn2pinrang.sch.id/profil" />
 <style>
 :root{--g:#1b7a3d;--g2:#e7f4ec;--y:#f2b705;--bg:#f5f7f6;--c:#fff;--t:#1d2a22;--m:#6b7a71;--b:#dde5e0;--r:#c0392b;--rad:12px}
 @media(prefers-color-scheme:dark){:root{--g:#3fb36a;--g2:#173324;--bg:#0f1713;--c:#17211b;--t:#e8f0ea;--m:#93a69a;--b:#2a3a30}}
@@ -125,7 +126,7 @@ main{padding:18px 28px}
 const $=s=>document.querySelector(s);
 const S={tk:null,u:null,ta:null,tas:[],mapel:[],jur:{},kelas:[],v:'',arg:null};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const API_URL='GANTI_DENGAN_URL_EXEC';
+const API_URL='https://script.google.com/macros/s/AKfycbyf7J-5u4B-F5GUQQxD2nxiV40B7I1YOSNhi59-ujGJ3EGADh9aGWaT4FNPF_ctsp_S/exec';
 function kirim(a,p){return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:a,tk:S.tk,p:p||{}})}).then(x=>x.json(),()=>{throw 'Gagal terhubung ke server';}).then(r=>{if(r.error){if(r.error==='AUTH'){logout();throw 'Sesi berakhir, silakan masuk lagi';}throw r.error;}return r.data;});}
 /* Lingkaran berputar bila proses lebih dari 0,3 detik */
 let antre=0,jeda=null;
