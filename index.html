@@ -160,7 +160,7 @@ header .tag{display:none}header select{border-radius:99px}
 
 <script>
 /* ===== GANTI dengan URL Web App Apps Script Anda (berakhiran /exec) ===== */
-const URL_API='https://script.google.com/macros/s/AKfycbyf7J-5u4B-F5GUQQxD2nxiV40B7I1YOSNhi59-ujGJ3EGADh9aGWaT4FNPF_ctsp_S/exec';
+const URL_API='TEMPEL_URL_EXEC_DI_SINI';
 /* Meniru google.script.run: permintaan dikirim ke doPost di Apps Script */
 window.google={script:{run:(()=>{const buat=(ok,gagal)=>({
   withSuccessHandler:f=>buat(f,gagal),withFailureHandler:f=>buat(ok,f),
@@ -178,7 +178,7 @@ let antre=0,jeda=null;
 /* Data menu yang baru dibuka disimpan 30 detik; dihapus setiap ada perubahan */
 const BACA=/^(bkDaringList|bkDaringSiswa|pengumumanTarget|pengumumanList|progresDash|videoTerbaru|baList|bkBinaanRekap|bkCariSiswa|bkDash|bkEvalGet|bkGuruList|bkHadirGet|bkHomeList|bkInduk|bkJurnalList|bkKasusList|bkKelasBinaan|bkKelasInfo|bkLaporan|bkLkpdList|bkMaster|bkPermList|bkPresSiswaGet|bkProfilGet|bkProgresGet|bkRekap|bkRujukList|bkSesiList|bkSiswaInfo|bkUmpanBalik|cfgGet|daringList|getProfil|hafList|hafRekapDetail|hafRekapSemua|hafSaya|jurnalList|kumpulList|lapTerima|lapWKPreview|listC|listRow|mengajarList|monKelas|myClasses|nilaiMat|presensiGet|prokerGet|rekap|rekapNilaiAll|rujukList|rujukMuridWK|siswaRingkas|stats|waliAdmin|waliAkademik|waliInfo|waliLaporan|waliMurid|wkInfo)$/;
 /* Data tampil seketika dari simpanan sementara, lalu diperbarui diam-diam di belakang layar */
-const SIMPAN=new Map(),JALAN=new Map(),NETRAL=/^(export|berkasGet|buktiGet|aiStatus|aiIsi|aiTanya)$/;
+const SIMPAN=new Map(),JALAN=new Map(),NETRAL=/^(masukDaring|pantauHariIni|export|berkasGet|buktiGet|aiStatus|aiIsi|aiTanya)$/;
 let versi=0,NAVKE=0,jedaSegar=null;
 const kunci=(a,p)=>S.tk+a+JSON.stringify(p||{});
 /* Salinan terakhir menu BK disimpan di perangkat agar tampil seketika; dihapus saat Keluar atau setelah menyimpan.
@@ -321,12 +321,12 @@ async function start(siap){try{const b=siap||await call('boot');S.u=b.user;susun
  $('#who').textContent=S.u.nama.split(',')[0]+' • '+S.u.role;$('#auth').style.display='none';$('#app').style.display='block';buildNav();go('dash');setTimeout(siapkanData,50);setTimeout(siapkanKelas,300);}catch(e){logout();}}
 
 /* ---------- Navigasi ---------- */
-const NAV={admin:[['dash','Beranda'],['info','Pengumuman'],['ai','Asisten AI'],['Mapel','Mata Pelajaran'],['Siswa','Data Siswa'],['Guru','Data Guru'],['Pengampu','Pembagian Mengajar'],['wk','Wali Kelas'],['gbk','Guru BK'],['rekap','Rekap Nilai Siswa'],['Users','Pengguna'],['gw','Guru Wali'],['cfg','Rekapan Hafalan'],['lap','Laporan & Unduhan']],
+const NAV={admin:[['dash','Beranda'],['pantau','Pemantauan Live'],['info','Pengumuman'],['ai','Asisten AI'],['Mapel','Mata Pelajaran'],['Siswa','Data Siswa'],['Guru','Data Guru'],['Pengampu','Pembagian Mengajar'],['wk','Wali Kelas'],['gbk','Guru BK'],['rekap','Rekap Nilai Siswa'],['Users','Pengguna'],['gw','Guru Wali'],['cfg','Rekapan Hafalan'],['lap','Laporan & Unduhan']],
  guru:[['dash','Beranda'],['info','Pengumuman'],['ai','Asisten AI'],['kelas','Kelas Saya'],['wk','Wali Kelas'],['rjk','Rujukan ke BK'],['lap','Laporan & Unduhan'],['pw','Ganti Sandi']],
  bk:[['dash','Beranda'],['info','Pengumuman'],['ai','Asisten AI'],['bkpres','Presensi Binaan'],['bkdar','Daring Binaan'],['bkrn','Nilai & Kehadiran'],['bkprog','Program BK'],['bkjur','Jurnal & Rekap'],['bkkls','Klasikal & Kelompok'],['bkkon','Konseling Individual'],['bkkas','Rujukan & Log Kasus'],['bkhome','Home Visit'],['bklap','Laporan Semester'],['pw','Ganti Sandi']],
  siswa:[['dash','Beranda'],['info','Pengumuman'],['kelas','Mata Pelajaran'],['pres','Presensi'],['nilai','Nilai Saya'],['haf','Hafalan & Karakter'],['bks','Layanan BK'],['bkdars','Daring BK'],['prof','Profil Saya'],['lap','Unduh Rekap'],['pw','Ganti Sandi']]};
 /* Ikon tiap fitur: [gambar, warna latar] */
-const IC={ai:['✨','#7c3aed'],bkdar:['🎥','#2563eb'],bkdars:['🎥','#2563eb'],info:['📢','#ea580c'],dash:['🏠','#5f61e6'],ta:['📅','#2563eb'],Mapel:['📚','#7c3aed'],Siswa:['🎓','#0891b2'],Guru:['👩‍🏫','#c2410c'],Pengampu:['🧩','#be185d'],wk:['🏫','#4d7c0f'],gbk:['💬','#0d9488'],rekap:['📊','#4338ca'],Users:['👥','#475569'],gw:['🤝','#b45309'],cfg:['🕌','#047857'],lap:['📥','#0369a1'],kelas:['📖','#7c3aed'],mgj:['🧩','#be185d'],rjk:['📨','#dc2626'],pw:['🔑','#a16207'],
+const IC={pantau:['📡','#dc2626'],ai:['✨','#7c3aed'],bkdar:['🎥','#2563eb'],bkdars:['🎥','#2563eb'],info:['📢','#ea580c'],dash:['🏠','#5f61e6'],ta:['📅','#2563eb'],Mapel:['📚','#7c3aed'],Siswa:['🎓','#0891b2'],Guru:['👩‍🏫','#c2410c'],Pengampu:['🧩','#be185d'],wk:['🏫','#4d7c0f'],gbk:['💬','#0d9488'],rekap:['📊','#4338ca'],Users:['👥','#475569'],gw:['🤝','#b45309'],cfg:['🕌','#047857'],lap:['📥','#0369a1'],kelas:['📖','#7c3aed'],mgj:['🧩','#be185d'],rjk:['📨','#dc2626'],pw:['🔑','#a16207'],
  bkpres:['✅','#16a34a'],bkrn:['📊','#2563eb'],bkprog:['🗂️','#2563eb'],bkjur:['📓','#7c3aed'],bkkls:['👨‍👩‍👧','#0891b2'],bkkon:['🗣️','#db2777'],bkkas:['🔎','#dc2626'],bkhome:['🏡','#65a30d'],bklap:['📑','#4338ca'],murid:['🎒','#0891b2'],akd:['📈','#2563eb'],jurnal:['📝','#c2410c'],proker:['🎯','#be123c'],haf:['🕌','#047857'],ba:['📜','#92400e'],rujuk:['📨','#dc2626'],wlap:['📑','#4338ca'],lwk:['📤','#0d9488'],
  pres:['✅','#16a34a'],nilai:['🏆','#ca8a04'],bks:['💚','#0d9488'],prof:['👤','#6366f1']};
 const ico=k=>{const x=IC[k]||['📌','#64748b'];return `<span class="ic" aria-hidden="true" style="background:${x[1]}22;border-color:${x[1]}66">${x[0]}</span>`;};
@@ -432,7 +432,7 @@ async function tabDaring(){const c=S.cur,g=S.u.role!=='siswa',el=$('#tb');
   await run(async()=>{const r=await call('daringList',{pid:c.id});if(S.tab!=='Daring'||S.cur!==c)return;DL=r.list;DS=r.setara;
   el.innerHTML=(g?'<div class="bar"><button class="btn" onclick="formDaring()">+ Jadwal Daring</button><a class="btn o" href="https://meet.google.com/new" target="_blank" rel="noopener">Buat link Meet baru</a></div>':'')+
   (DL.map((d,i)=>`<div class="card"><h3>${esc(d.judul)} <span class="tag ${d.status==='berlangsung'?'':'w'}">${d.status}</span></h3><p>🗓 ${jam(d.mulai)} – ${jam(d.selesai)} WITA</p>${d.catatan?`<p style="white-space:pre-wrap">${esc(d.catatan)}</p>`:''}
-  <div class="bar"><a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener" ${g?'':`onclick="gabungDaring(${i})"`}>🎥 Gabung Google Meet</a><button class="btn o" onclick="salinDaring(${i})">Salin link</button>
+  <div class="bar"><a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener" onclick="${g?`masukDaring(${i})`:`gabungDaring(${i})`}">🎥 Gabung Google Meet</a><button class="btn o" onclick="salinDaring(${i})">Salin link</button>
   ${g?`<a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Kelas daring: '+d.judul+'\n'+jam(d.mulai)+' WITA\n'+d.link)}">Bagikan WhatsApp</a><button class="btn o" onclick="formDaring(${i})">Ubah</button><button class="btn d" onclick="hapusDaring(${i})">Hapus</button>${DS.length?`<button class="btn o" onclick="sinkronDaring(${i})">🔄 Sinkronkan</button>`:''}`:''}</div>
   ${g?`<details><summary>Daftar hadir: ${d.peserta.filter(x=>x.waktu).length} dari ${d.peserta.length} siswa</summary>${tbl(['Nama','NIS','Klik gabung'],d.peserta.map(x=>[esc(x.nama),esc(x.nis),x.waktu?jam(x.waktu):'-']))}</details>`:`<p>${d.saya?'✅ Kehadiran tercatat '+jam(d.saya):'Kehadiran dicatat bila Anda menekan Gabung mulai 15 menit sebelum jadwal sampai selesai.'}</p>`}</div>`).join('')||'<p>Belum ada jadwal daring.</p>');});}
 function formDaring(i){const d=DL[i]||{},v=k=>esc(d[k]||''),link=d.link||(DL[0]||{}).link||'';
@@ -994,7 +994,7 @@ const kartuDaring=(d,isi)=>`<div class="card"><h3>${esc(d.judul)} <span class="t
 V.bkdar=async()=>{const K=S.u.binaan||[];if(!K.length){$('#main').innerHTML='<div class="card"><p>Kelas binaan belum ditetapkan. Hubungi admin.</p></div>';return;}
   if(K.indexOf(S.bkk)<0)S.bkk=K[0];BD=await call('bkDaringList',{kelas:S.bkk});
   $('#main').innerHTML=`<div class="card"><div class="bar"><select aria-label="Kelas binaan" onchange="S.bkk=this.value;go('bkdar')">${K.map(k=>`<option ${k===S.bkk?'selected':''}>${esc(k)}</option>`).join('')}</select><button class="btn" onclick="bdForm()">+ Jadwal Daring</button><a class="btn o" href="https://meet.google.com/new" target="_blank" rel="noopener">Buat link Meet baru</a>${BD.length?dlBtns('bkDaring',{kelas:S.bkk}):''}</div></div>`+
-  (BD.map((d,i)=>kartuDaring(d,`<div class="bar"><a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener">🎥 Gabung Google Meet</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Daring BK: '+d.judul+'\n'+jam(d.mulai)+' WITA\n'+d.link)}">Bagikan WhatsApp</a><button class="btn o" onclick="bdForm(${i})">Ubah</button><button class="btn d" onclick="bdHapus(${i})">Hapus</button></div>
+  (BD.map((d,i)=>kartuDaring(d,`<div class="bar"><a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener" onclick="masukDaringBk(${i})">🎥 Gabung Google Meet</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Daring BK: '+d.judul+'\n'+jam(d.mulai)+' WITA\n'+d.link)}">Bagikan WhatsApp</a><button class="btn o" onclick="bdForm(${i})">Ubah</button><button class="btn d" onclick="bdHapus(${i})">Hapus</button></div>
   <details><summary>Daftar hadir: ${d.peserta.filter(x=>x.waktu).length} dari ${d.peserta.length} siswa</summary>${tbl(['Nama','NIS','Klik gabung'],d.peserta.map(x=>[esc(x.nama),esc(x.nis),x.waktu?jam(x.waktu):'-']))}</details>`)).join('')||'<div class="card"><p>Belum ada jadwal daring untuk kelas ini.</p></div>');};
 function bdForm(i){const d=BD[i]||{},v=k=>esc(d[k]||''),K=S.u.binaan||[];
   modal(`<h3>${d.id?'Ubah jadwal daring':'Jadwal daring baru'}</h3><label>Judul pertemuan</label><input id="bd_judul" value="${v('judul')}"><label>Mulai (WITA)</label><input id="bd_mulai" type="datetime-local" value="${v('mulai')}"><label>Selesai (WITA)</label><input id="bd_selesai" type="datetime-local" value="${v('selesai')}"><label>Link Google Meet</label><input id="bd_link" type="url" placeholder="https://meet.google.com/abc-defg-hij" value="${esc(d.link||(BD[0]||{}).link||'')}">
@@ -1045,6 +1045,24 @@ async function aiKirim(){if(S.aiSelesai)return;const q=$('#ai_tanya').value,siap
   catch(e){toast(e.message||e,true);}finally{if(S.aiSelesai){S.aiSelesai();S.aiSelesai=null;}}}
 function aiSalin(){const t=$('#ai_teks').value,manual=()=>{$('#ai_teks').select();toast('Tekan Ctrl+C untuk menyalin');};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Disalin'),manual):manual();}
 async function aiSimpanKunci(hapus){if(hapus&&!confirm('Hapus kunci API?'))return;await run(async()=>{await call('saveAiKunci',{kunci:$('#ai_kunci').value,model:$('#ai_model').value,hapus:!!hapus});S.u.ai=await kirim('aiStatus');toast('Tersimpan');go('ai');});}
+
+/* ---------- Pemantauan Live (admin) ---------- */
+function masukDaring(i){if(S.u.role!=='admin')kirim('masukDaring',{id:DL[i].id}).catch(()=>{});}
+function masukDaringBk(i){kirim('masukDaring',{id:BD[i].id,bk:1}).catch(()=>{});}
+let jamPantau=null;
+V.pantau=async()=>{clearTimeout(jamPantau);const nav=NAVKE;
+  $('#main').innerHTML='<div class="card"><div class="bar"><h3 style="flex:1;margin:0">📡 Pemantauan Live</h3><span class="tag" id="pl-jam">memuat…</span><button class="btn o s" onclick="go(\'pantau\')">Segarkan</button></div><small style="color:var(--m)">Diperbarui otomatis tiap 20 detik selama halaman ini terbuka.</small></div><div id="pl"><div class="muat"><div class="putar"></div></div></div>';
+  const ambilData=async()=>{if(nav!==NAVKE||S.v!=='pantau'||!S.tk)return;
+    if(!document.hidden){try{const d=await kirim('pantauHariIni',{});if(nav!==NAVKE)return;gambarPantau(d);}catch(e){if(nav!==NAVKE)return;$('#pl-jam').textContent='gagal memperbarui, mencoba lagi';}}
+    jamPantau=setTimeout(ambilData,20000);};
+  ambilData();};
+function gambarPantau(d){$('#pl-jam').textContent='🟢 '+d.jam+' WITA';
+  const angka=[[d.aktif,'Guru beraktivitas'],[d.presensi,'Presensi diisi'],[d.live.length,'Daring berlangsung'],[d.belum.length,'Guru belum ada aktivitas']];
+  const buka=($('#pl details')||{}).open;
+  $('#pl').innerHTML=`<div class="grid">${angka.map(x=>`<div class="card stat"><b>${x[0]}</b><br>${x[1]}</div>`).join('')}</div>
+  <div class="card"><h3>🎥 Daring sedang berlangsung</h3>${d.live.length?tbl(['Guru','Kelas','Mapel','Pertemuan','Waktu','Siswa gabung',''],d.live.map(x=>[esc(x.guru),esc(x.kelas),esc(x.mapel),esc(x.judul),esc(x.mulai+' – '+x.selesai),x.hadir,`<a class="btn o s" href="${esc(x.link)}" target="_blank" rel="noopener">Buka</a>`])):'<p>Tidak ada kelas daring saat ini.</p>'}</div>
+  <div class="card"><h3>📋 Aktivitas hari ini</h3>${d.log.length?tbl(['Jam','Guru','Kegiatan','Kelas','Mapel','Keterangan'],d.log.map(x=>[esc(x.jam),esc(x.nama),esc(x.jenis),esc(x.kelas),esc(x.mapel),esc(x.ket)])):'<p>Belum ada aktivitas hari ini.</p>'}</div>
+  <div class="card"><details ${buka?'open':''}><summary>Guru pengampu yang belum ada aktivitas hari ini (${d.belum.length})</summary><p>${d.belum.map(esc).join('<br>')||'-'}</p></details></div>`;}
 
 function rujForm(id){if(!S.RJM.length)return toast('Tidak ada murid yang dapat dirujuk (wali kelas: pilih kelas perwalian terlebih dahulu)',1);
  const x=id?S.RJ.find(q=>q.id===id):null,d=x?jp(x.data):{},lain=String(d.peran||'').indexOf('Lainnya')===0,v=Object.assign({nis:x?x.nis:'',tgl:x?x.tgl:hariIni(),peran:lain?'Lainnya':(d.peran||S.RJP),peranLain:lain?String(d.peran).replace(/^Lainnya:?\s*/,''):''},d);
